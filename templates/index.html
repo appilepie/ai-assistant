@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live AI Assistant</title>
+  <script>
+    document.documentElement.dataset.theme = localStorage.getItem('live_ai_theme') || 'light';
+  </script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Live AI Assistant home">
+        <span class="brand-mark">LA</span>
+        <span>
+          <strong>Live AI Assistant</strong>
+          <small>Search-backed answer engine</small>
+        </span>
+      </a>
+
+      <div class="top-actions">
+        <div class="status-wrap" aria-live="polite">
+          <span class="status-dot"></span>
+          <span class="status">Search answer mode</span>
+        </div>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-toggle-track"><span class="theme-toggle-thumb"></span></span>
+          <span id="themeLabel">Dark mode</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="sidebar" aria-label="Assistant overview">
+        <div class="intro">
+          <p class="eyebrow">Resume project</p>
+          <h1>Search-ready AI assistant</h1>
+          <p class="subhead">Ask any question, get a clean answer, and keep sources close.</p>
+          <div class="dashboard-stats" aria-label="Assistant stats">
+            <div>
+              <strong>3</strong>
+              <span>Tools</span>
+            </div>
+            <div>
+              <strong>Live</strong>
+              <span>Sources</span>
+            </div>
+            <div>
+              <strong>0</strong>
+              <span>Setup</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="rail-section">
+          <h2>Capabilities</h2>
+          <ul class="feature-list">
+            <li><span>Calculator</span><small>Exact math when numbers show up.</small></li>
+            <li><span>Memory</span><small>Saves details you ask it to remember.</small></li>
+            <li><span>Web search</span><small>Searches normal questions automatically.</small></li>
+          </ul>
+        </div>
+
+        <div class="rail-section memory-card">
+          <div class="section-heading">
+            <h2>Saved memory</h2>
+            <span id="memoryCount">0</span>
+          </div>
+          <ul id="memoryList" class="memory-list">
+            <li>No memory saved yet.</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="chat-panel" aria-label="Chat conversation">
+        <div class="chat-header">
+          <div>
+            <p class="eyebrow">Conversation</p>
+            <h2>Search assistant</h2>
+          </div>
+          <div class="chat-actions">
+            <button id="clearChatBtn" class="ghost-btn" type="button">Clear chat</button>
+            <button id="newSessionBtn" class="ghost-btn" type="button">New session</button>
+            <span class="mode-pill">Web search mode</span>
+          </div>
+        </div>
+
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <form id="composerForm" class="composer">
+          <input id="messageInput" type="text" autocomplete="off" placeholder="Type any question and press Enter..." />
+          <button id="sendBtn" type="submit">Send</button>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
